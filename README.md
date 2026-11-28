@@ -4,14 +4,14 @@ Site one-page estático (HTML, CSS e JavaScript puros, sem build). Prévia criad
 
 Publicado em: https://plannocorp.github.io/daniella-cordeiro-nutricionista/
 
-## Conceito visual (v3)
+## Conceito visual (v4)
 
-- **Tipografia:** fonte do sistema Apple (SF Pro via `-apple-system`), Inter como fallback. Escala contida: hero até 64px, títulos de seção até 40px.
+- **Tipografia:** Young Serif nos títulos (serifada orgânica, de rótulo de empório) e Figtree no texto, botões e menu (sans arredondada e amigável), via Google Fonts. Escala contida: hero até 64px, títulos de seção até 40px.
 - **Cores:** branco e `#f5f5f7` alternando, verde-claro `#EEF2E9` na seção do prêmio, acento verde `#4F6B3F` em pouca quantidade.
 - **Ritmo:** grid de 8px, mesmo espaçamento entre seções, conteúdo até 1080px. Só fade suave ao rolar (desligado com "reduzir movimento").
 - **Honra ao Mérito:** selo no topo (leva à seção) e seção própria logo após o "Sobre", com a foto do diploma em tamanho moderado.
 - **Seções:** hero com foto em card, sobre, Honra ao Mérito, atendimento (4 cards), como funciona, depoimentos, dúvidas, dicas do Instagram (4 posts), convite final.
-- Versões anteriores descartadas: v1 (Fraunces + simulador com boneco) e v2 (escala grande, foto que crescia na rolagem, prêmio em seção escura).
+- Versões anteriores descartadas: v1 (Fraunces + simulador com boneco) v2 (escala grande, foto que crescia na rolagem, prêmio em seção escura) e v3 (mesmo layout com a fonte do sistema Apple).
 
 ## Conteúdo real já aplicado
 

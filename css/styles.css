@@ -1,5 +1,5 @@
-/* Dra. Daniella Cordeiro — prévia Planno (v3)
-   Tipografia do sistema Apple, escala contida, ritmo de 8px,
+/* Dra. Daniella Cordeiro — prévia Planno (v4)
+   Young Serif (títulos) + Figtree (texto), escala contida, ritmo de 8px,
    branco / #f5f5f7 alternando e o verde dela em pouca quantidade. */
 :root {
   --white: #ffffff;
@@ -12,7 +12,8 @@
   --accent: #4F6B3F;
   --accent-soft: #DCE5D3;
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, Arial, sans-serif;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Young Serif", Georgia, "Times New Roman", serif;
   --wrap: 1080px;
   --r: 24px;
   --space: clamp(80px, 10vw, 120px);
@@ -27,7 +28,7 @@ body {
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.5;
-  letter-spacing: -.015em;
+  letter-spacing: -.005em;
   color: var(--ink);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -44,8 +45,8 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 
 /* Type */
 .kicker { font-size: 15px; font-weight: 600; color: var(--accent); margin-bottom: 8px; letter-spacing: -.01em; }
-.display { font-size: clamp(40px, 5.6vw, 64px); line-height: 1.06; font-weight: 700; letter-spacing: -.035em; }
-.headline { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -.03em; }
+.display { font-family: var(--serif); font-size: clamp(40px, 5.6vw, 64px); line-height: 1.08; font-weight: 400; letter-spacing: -.02em; }
+.headline { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 40px); line-height: 1.15; font-weight: 400; letter-spacing: -.015em; }
 .tint { color: var(--accent); }
 .lede { margin-top: 16px; font-size: clamp(19px, 1.8vw, 21px); line-height: 1.4; color: var(--sub); max-width: 30em; }
 .body { margin-top: 16px; font-size: 17px; line-height: 1.6; color: var(--sub); max-width: 36em; }
@@ -76,7 +77,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
   border-bottom: 1px solid rgba(0,0,0,.06);
 }
 .nav__in { width: min(var(--wrap), 100% - 32px); margin-inline: auto; height: 48px; display: flex; align-items: center; gap: 24px; }
-.nav__brand { font-size: 16px; font-weight: 600; margin-right: auto; }
+.nav__brand { font-family: var(--serif); font-size: 17px; font-weight: 400; margin-right: auto; }
 .nav__links { display: none; gap: 24px; font-size: 12px; color: rgba(29,29,31,.8); }
 .nav__links a:hover { color: var(--ink); }
 
@@ -109,7 +110,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
   backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
   font-size: 13px; color: var(--sub);
 }
-.hero__photo figcaption strong { font-size: 14px; color: var(--ink); font-weight: 600; }
+.hero__photo figcaption strong { font-family: var(--serif); font-size: 15px; color: var(--ink); font-weight: 400; }
 
 /* Sections */
 .section { padding: var(--space) 0; }
@@ -135,7 +136,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
   border-radius: var(--r); background: var(--gray); padding: 32px;
   display: flex; flex-direction: column; gap: 8px;
 }
-.tile h3 { font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+.tile h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
 .tile p { color: var(--sub); max-width: 26em; }
 .tile--media { display: grid; grid-template-columns: 1fr 88px; gap: 16px; align-items: center; }
 .tile--media img { width: 88px; height: 88px; object-fit: cover; border-radius: 16px; }
@@ -146,14 +147,14 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
 .steps li { border-top: 1px solid var(--line); padding-top: 16px; }
 .steps span { font-size: 13px; font-weight: 600; color: var(--accent); }
-.steps h3 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin: 8px 0 4px; }
+.steps h3 { font-family: var(--serif); font-size: 21px; font-weight: 400; letter-spacing: -.01em; margin: 8px 0 4px; }
 .steps p { color: var(--sub); font-size: 16px; }
 
 /* Voices */
 .voices { display: grid; gap: 16px; margin-bottom: 32px; }
 .voice { background: var(--gray); border-radius: var(--r); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.voice blockquote { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; }
-.voice blockquote::before { content: "“"; display: block; font-size: 40px; line-height: .8; color: var(--accent); margin-bottom: 8px; }
+.voice blockquote { font-size: 20px; font-weight: 500; letter-spacing: -.01em; line-height: 1.45; }
+.voice blockquote::before { content: "“"; display: block; font-family: var(--serif); font-size: 48px; line-height: .8; color: var(--accent); margin-bottom: 8px; }
 .voice figcaption { font-size: 14px; color: var(--sub); }
 
 /* FAQ */
@@ -162,7 +163,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 .acc details:first-child { border-top: 1px solid var(--line); }
 .acc summary {
   list-style: none; cursor: pointer; position: relative;
-  padding: 20px 40px 20px 0; font-size: 19px; font-weight: 600; letter-spacing: -.02em;
+  padding: 20px 40px 20px 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em;
 }
 .acc summary::-webkit-details-marker { display: none; }
 .acc summary::after {
@@ -187,7 +188,7 @@ h1, h2, h3, p, figure, blockquote { margin: 0; }
 /* Footer */
 .foot { background: var(--gray); border-top: 1px solid var(--line); color: var(--sub); font-size: 12px; padding: 24px 0 32px; }
 .foot__top { display: grid; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.foot__top strong { display: block; font-size: 14px; color: var(--ink); font-weight: 600; }
+.foot__top strong { display: block; font-family: var(--serif); font-size: 15px; color: var(--ink); font-weight: 400; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot a:hover { color: var(--ink); text-decoration: underline; }
 .foot__small { margin-top: 16px; color: var(--faint); }
