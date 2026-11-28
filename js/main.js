@@ -1,75 +1,75 @@
 (() => {
-  const doc = document.documentElement;
-  doc.classList.remove('no-js');
+  document.documentElement.classList.remove('no-js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-  // Topbar sólida e botão flutuante depois do hero
-  const bar = document.querySelector('[data-topbar]');
-  const fab = document.querySelector('.fab');
-  const onScroll = () => {
-    const y = window.scrollY;
-    bar && bar.classList.toggle('is-solid', y > 24);
-    fab && fab.classList.toggle('is-on', y > window.innerHeight * 0.55);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Entrada suave ao rolar (com pequeno atraso entre irmãos)
-  // Hero entra direto no carregamento, sem esperar a rolagem
-  document.querySelectorAll('.hero .reveal').forEach((el, i) => {
-    el.style.transitionDelay = i * 90 + 'ms';
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
-  });
-  const items = document.querySelectorAll('.reveal:not(.hero .reveal)');
-  if ('IntersectionObserver' in window) {
+  // Entrada ao rolar
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         const el = e.target;
         const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-        el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 80 + 'ms';
-        el.classList.add('is-in');
+        el.style.transitionDelay = Math.min(sibs.indexOf(el), 4) * 90 + 'ms';
+        el.classList.add('in');
         io.unobserve(el);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
     items.forEach((el) => io.observe(el));
   } else {
-    items.forEach((el) => el.classList.add('is-in'));
+    items.forEach((el) => el.classList.add('in'));
   }
 
-  // Laboratório da balança: mesmo peso, volume diferente
-  const lab = document.querySelector('[data-lab]');
-  if (lab) {
-    const KG = 70, D_FAT = 0.9, D_LEAN = 1.1, START = 25;
-    const $ = (s) => lab.querySelector(s);
-    const range = $('[data-range]');
-    const body = $('[data-body]');
-    const shadow = lab.querySelector('.lab__shadow');
-    const fmt = (n) => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const vol = (pct) => (KG * pct / 100) / D_FAT + (KG * (1 - pct / 100)) / D_LEAN;
-    const vMin = vol(12), vMax = vol(40), vRef = vol(START);
-
-    const draw = () => {
-      const pct = Number(range.value);
-      const fat = KG * pct / 100, lean = KG - fat, v = vol(pct), diff = v - vRef;
-      $('[data-kg]').textContent = fmt(KG);
-      $('[data-fat]').textContent = fmt(fat) + ' kg';
-      $('[data-lean]').textContent = fmt(lean) + ' kg';
-      $('[data-vol]').textContent = fmt(v) + ' L';
-      $('[data-pct]').textContent = pct + '%';
-      $('[data-diff]').textContent = (diff > 0 ? '+' : diff < 0 ? '−' : '') + fmt(Math.abs(diff)) + ' L';
-      $('[data-fatbar]').style.width = (fat / KG * 100) + '%';
-      $('[data-leanbar]').style.width = (lean / KG * 100) + '%';
-      $('[data-volbar]').style.width = (35 + (v - vMin) / (vMax - vMin) * 65) + '%';
-      const s = 1 + (v - vRef) / vRef * 6; // exagerado para ficar visível
-      body.style.transform = `scaleX(${s.toFixed(3)})`;
-      body.style.fill = pct > 30 ? '#E8A47C' : pct < 20 ? '#C9C79F' : '#A7A57C';
-      shadow.setAttribute('rx', (62 * s).toFixed(1));
-    };
-    range.addEventListener('input', draw);
-    draw();
+  // Manifesto: divide em palavras
+  const words = document.querySelector('[data-words]');
+  let spans = [];
+  if (words) {
+    const accent = new Set(['vida', 'toda.']);
+    words.innerHTML = words.textContent.trim().split(/\s+/)
+      .map((w) => `<span class="w${accent.has(w) ? ' em' : ''}">${w}</span>`).join(' ');
+    spans = [...words.querySelectorAll('.w')];
   }
 
-  // Mapa do Google só carrega quando a pessoa pede
+  const stage = document.querySelector('[data-stage]');
+  const frame = document.querySelector('[data-frame]');
+  const wordsSec = document.querySelector('[data-words-section]');
+  const award = document.querySelector('[data-parallax]');
+
+  const progress = (el) => {
+    const r = el.getBoundingClientRect();
+    const total = r.height - window.innerHeight;
+    return total > 0 ? clamp(-r.top / total) : (r.top < 0 ? 1 : 0);
+  };
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (reduce) return;
+    if (stage && frame && window.innerWidth >= 734) {
+      const p = progress(stage);
+      const e = 1 - Math.pow(1 - clamp(p / 0.75), 3);
+      frame.style.setProperty('--p', e.toFixed(4));
+      frame.style.setProperty('--cap', clamp((p - 0.55) / 0.3).toFixed(3));
+    }
+    if (wordsSec && spans.length) {
+      const p = progress(wordsSec);
+      const lit = Math.round(clamp((p - 0.08) / 0.75) * spans.length);
+      spans.forEach((s, i) => s.classList.toggle('on', i < lit));
+    }
+    if (award) {
+      const r = award.getBoundingClientRect();
+      const c = (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      award.style.setProperty('--py', (clamp(c, -1, 1) * -28).toFixed(1) + 'px');
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+  if (reduce) spans.forEach((s) => s.classList.add('on'));
+
+  // Mapa só carrega quando pedido
   const mapBtn = document.querySelector('[data-map-load]');
   if (mapBtn) {
     mapBtn.addEventListener('click', () => {
